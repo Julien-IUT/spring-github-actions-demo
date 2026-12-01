@@ -32,6 +32,11 @@ jobs:
           key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
       - name : Build du jar
         run: mvn clean package -DskipTests
+      - name: Upload a build artifact
+        uses: actions/upload-artifact@7.0.2
+        with:
+          name: helloworld-${{ env.DEPLOY_ENV }}
+          path: target/helloworld-1.0-SNAPSHOT.jar
 
   test:
     name: Run tests
