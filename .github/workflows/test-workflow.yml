@@ -53,8 +53,8 @@ jobs:
         with:
           path: ${{github.workspace}}/.m2/repository
           key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
-      - name : Affichage de l'environement
-        run 'echo "Environement de test : $DEPLOY_ENV"'
-      - name : Execution des tests unitaires
+      - name: Affichage de l'environement
+        run: 'echo "Environement de test : $DEPLOY_ENV"'
+      - name: Execution des tests unitaires
         run: mvn test
   
